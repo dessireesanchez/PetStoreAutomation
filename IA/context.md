@@ -1,21 +1,26 @@
 # Resumen
 
-Contexto actualizado el 13 de noviembre de 2026. PetStoreAutomation automatiza
+Contexto actualizado el 1 de diciembre de 2026. PetStoreAutomation automatiza
 pruebas web de JPetStore con Selenium y Cucumber. El entorno de trabajo es macOS
 con Java 21. La raíz actual es
 `/Users/dessireesanchez/Proyectos/PetStoreAutomation`.
 
 La apertura de la URL, los clics **Sign In → Register Now** y la validación del
-formulario están implementados. Dos escenarios `@userId` comprueban la
-escritura directa y la generación y escritura desde la tabla, incluyendo la
-sustitución por valores explícitos. La suite de Cucumber permite ejecutar los
+formulario están implementados. Un escenario `@userId` comprueba la
+generación y escritura desde la tabla y la sustitución por un valor explícito. La suite de Cucumber permite ejecutar los
 escenarios desde Gradle. El paso del formulario recibe las doce filas,
 completa y verifica sus campos, resuelve `{timestamp}` en Email y conserva
 los datos por escenario. TC-SIGNUP-01 ya guarda la cuenta, comprueba la
 redirección anónima a `/catalog` y autentica con el User ID y la contraseña
-registrados. Los tres escenarios originales siguen pasando dentro de la
-cobertura ampliada: 42 escenarios web, 16 aprobados y 26 fallidos frente a los
-requisitos documentados. Las 30 pruebas unitarias del soporte pasan.
+registrados. La suite actual tiene 39 ejecuciones web y 30 pruebas unitarias.
+Se retiraron tres ejecuciones redundantes: la escritura directa del User ID
+queda cubierta por el escenario de tabla, TC-SIGNUP-12 por TC-SIGNUP-01, y
+el login válido por User ID de TC-SIGNIN-01 por el recorrido de cierre de
+sesión. Las etiquetas `@TC-SIGNUP-12` y `@TC-SIGNIN-01` conservan la
+trazabilidad. El entorno web es `https://petstore.octoperf.com/catalog`.
+
+La ejecución web histórica del 12 de noviembre cubrió 42 escenarios:
+16 aprobados y 26 fallidos frente a los requisitos documentados.
 
 El 12 de noviembre de 2026 se preparó
 `IA/local/cobertura_prioridad_alta_autenticacion.md` para la cobertura de registro
@@ -205,8 +210,9 @@ caracteres para New password y Repeat password. Las fixtures y las variantes
 de frontera o complejidad también generan sus contraseñas en memoria.
 Las aserciones de escritura comparan booleanos con el nombre
 del campo para evitar exponer contraseñas en los mensajes de comparación.
-Cada escenario `@smoke` crea su cuenta sintética; la suite completa prepara
-otras cuentas por escenario. Los escenarios `@userId` no guardan cuentas.
+El escenario `@smoke` crea su cuenta sintética; la suite completa prepara
+otras cuentas por escenario. El escenario `@userId` escribe en el formulario
+sin guardar una cuenta.
 No hay eliminación de cuentas por API
 ni base de datos. Los fixtures de cuenta se crean y verifican dentro de cada
 escenario; no se depende de que otro escenario haya preparado la cuenta.

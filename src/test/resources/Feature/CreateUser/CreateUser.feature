@@ -10,13 +10,6 @@ Feature: Registro de Nueva Cuenta de Usuario (Sign Up)
     And da click en "Register Now"
     Then ingresa a la página de registro
 
-  @technical @userId
-  Scenario: Completar y reemplazar el User ID sin guardar la cuenta
-    When ingresa el User ID "UQA0000001" en el formulario de registro
-    Then el campo User ID del registro contiene "UQA0000001"
-    When ingresa el User ID "UQA0000002" en el formulario de registro
-    Then el campo User ID del registro contiene "UQA0000002"
-
   @technical @userId @userIdTabla
   Scenario: Generar y completar el User ID desde la tabla
     When completa el formulario con los siguientes datos:
@@ -32,7 +25,7 @@ Feature: Registro de Nueva Cuenta de Usuario (Sign Up)
   # FLUJOS POSITIVOS (HAPPY PATH)
   # ---------------------------------------------------------------------------
 
-  @alta @regression @smoke @positive
+  @alta @regression @smoke @positive @security @session @validacionRegistro @TC-SIGNUP-12
   Scenario: TC-SIGNUP-01 - Registro exitoso con valores por defecto en preferencias de perfil
     When completa el formulario con los siguientes datos:
       | Campo           | Valor                                      |

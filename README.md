@@ -3,6 +3,9 @@
 Proyecto de automatización web de JPetStore con Java, Selenium y Cucumber.
 El entorno de trabajo utiliza macOS, Java 21 y el wrapper de Gradle 9.6.0.
 
+El catálogo del entorno de pruebas está en
+[petstore.octoperf.com/catalog](https://petstore.octoperf.com/catalog).
+
 ## Raíz del proyecto
 
 Abre la carpeta que contiene `build.gradle`, `settings.gradle` y `gradlew`.
@@ -112,14 +115,14 @@ Para ejecutar los escenarios con Chrome desde la raíz, utiliza:
 ./gradlew test
 ```
 
-Para ejecutar únicamente los dos escenarios implementados de User ID, utiliza:
+Para ejecutar el escenario técnico de User ID, utiliza:
 
 ```bash
 ./gradlew test --tests runner.RunCucumberTest -PcucumberTags="@userId" --rerun-tasks
 ```
 
 Puedes combinar etiquetas con `and`, `or` y `not`, por ejemplo,
-`-PcucumberTags="@userId and not @userIdTabla"`. Para filtrar por el nombre
+`-PcucumberTags="@signup and not @technical"`. Para filtrar por el nombre
 del escenario, utiliza una expresión regular:
 
 ```bash
@@ -184,15 +187,14 @@ archivos generados bajo `build/`.
 
 ## Estado de los tests
 
-La cobertura web contiene 42 escenarios y variantes: los tres recorridos
-originales, 26 de validación de registro y 13 de Sign In y sesión.
-`src/test/resources/Feature/CreateUser/CreateUser.feature` conserva
-el escenario completo `TC-SIGNUP-01` y dos escenarios `@userId`. Uno comprueba
-la escritura directa y sustitución del campo; el otro genera User ID desde la
-tabla y después lo sustituye por un valor explícito. Todos utilizan la
-navegación **Sign In → Register Now** y validan que el formulario esté visible.
+La cobertura web contiene 39 ejecuciones: dos en `CreateUser.feature`,
+25 en `RegistrationValidation.feature` y 12 en `SignIn.feature`.
+El escenario técnico `@userId` genera un identificador a partir de la tabla,
+verifica el valor en el formulario y lo sustituye por un valor explícito.
+Ese escenario y el recorrido `TC-SIGNUP-01` usan **Sign In → Register Now**
+y comprueban que el formulario esté visible.
 
-Para ejecutar únicamente las pruebas de User ID en macOS, utiliza:
+Para ejecutar el escenario técnico de User ID en macOS, utiliza:
 
 ```bash
 ./gradlew test --tests runner.RunCucumberTest -PcucumberTags="@userId" --rerun-tasks
@@ -202,10 +204,6 @@ Este comando aplica el filtro al proceso Java de pruebas sin configurar
 `JAVA_TOOL_OPTIONS` para todas las JVM. En esta suite con
 JUnit Platform, `CUCUMBER_FILTER_TAGS=@userId` no filtró los escenarios durante
 la verificación del 9 de noviembre de 2026.
-
-La prueba directa escribe `UQA0000001` y lo reemplaza por `UQA0000002`,
-comprobando el contenido después de cada acción. El localizador
-`By.name("username")` se confirmó en el HTML de `/account/new`.
 
 El paso `completa el formulario con los siguientes datos:` ya recibe la
 `DataTable` de Gherkin. Usa `asMaps(String.class, String.class)` para leer cada
@@ -219,9 +217,8 @@ y conserva los datos en la instancia de pasos del escenario para el login.
 La comprobación del email exige `qa_user_` seguido de dígitos y el dominio
 `testpetstore.com`, evitando aprobar un placeholder sin resolver.
 
-El 10 de noviembre de 2026 las dos pruebas de User ID pasan con Chrome. La
-prueba de tabla comprueba el formato generado, su igualdad con el contenido
-del campo y su sustitución por `UQA0000003`.
+La prueba de tabla comprueba el formato generado, su igualdad con el
+contenido del campo y su sustitución por `UQA0000003`.
 
 `TC-SIGNUP-01` completa los doce campos, comprueba las preferencias
 por defecto (`english`, `FISH`, MyList y MyBanner desmarcados) y pulsa
@@ -240,15 +237,17 @@ Para ejecutar únicamente este recorrido real, utiliza su ID:
 
 El recorrido crea una cuenta sintética en JPetStore; la suite completa prepara
 otras cuentas dentro de los escenarios que las necesitan.
-Las pruebas `@userId` solo escriben campos y no guardan cuentas. Los reportes
+La prueba `@userId` solo escribe campos y no guarda cuentas. Los reportes
 quedan en las rutas indicadas arriba; el modo simulación no crea cuentas.
 
 `RegistrationValidation.feature` cubre duplicados, confirmación distinta,
-complejidad y límites de contraseña, doce campos obligatorios, conservación
-del formulario ante error y ausencia de sesión automática. `SignIn.feature`
-cubre acceso por User ID y email, rechazos, campos vacíos, máscara de
-contraseña, presencia de Remember Me y cierre de sesión. Las cuentas que
-necesitan existir se crean y verifican por UI dentro del propio escenario.
+complejidad y límites de contraseña, doce campos obligatorios y conservación
+del formulario ante error. La ausencia de sesión automática (`@TC-SIGNUP-12`)
+se comprueba en `TC-SIGNUP-01`. `SignIn.feature` cubre acceso por User ID y
+email, rechazos, campos vacíos, máscara de contraseña, presencia de Remember Me
+y cierre de sesión. `@TC-SIGNIN-01` selecciona la prueba de email y el recorrido
+de cierre de sesión, que primero verifica el acceso válido por User ID.
+Las cuentas se crean y verifican por UI dentro del escenario que las requiere.
 
 Los incumplimientos de JPetStore conservan sus expectativas y hacen fallar
 la prueba. Un HTTP 500 no se considera un rechazo funcional válido. Los
@@ -279,19 +278,19 @@ incluyen las variantes de `Examples`, no solo las definiciones de escenarios:
 
 | Filtro | Variantes | Selección |
 | --- | ---: | --- |
-| `@web` | 42 | Todos los escenarios web. |
-| `@alta` o `@regression` | 40 | Casos funcionales del alcance acordado. |
-| `@signup` | 29 | Registro, incluidos los dos casos técnicos. |
-| `@signup and not @technical` | 27 | Casos funcionales de registro. |
-| `@signin` | 13 | Login y sesión. |
-| `@smoke` | 2 | TC-SIGNUP-01 y TC-SIGNUP-12, identificados en el plan original. |
-| `@technical` o `@userId` | 2 | Escritura y sustitución de User ID, sin guardar la cuenta. |
+| `@web` | 39 | Todos los escenarios web. |
+| `@alta` o `@regression` | 38 | Casos funcionales del alcance acordado. |
+| `@signup` | 27 | Registro, incluido el caso técnico. |
+| `@signup and not @technical` | 26 | Casos funcionales de registro. |
+| `@signin` | 12 | Login y sesión. |
+| `@smoke` | 1 | Registro con preferencias por defecto y sin sesión automática. |
+| `@technical` o `@userId` | 1 | Generación y sustitución de User ID, sin guardar la cuenta. |
 
 `@alta` expresa prioridad funcional; `@smoke` selecciona una comprobación
 breve del registro. Ninguno depende del resultado aprobado o fallido de
 la última ejecución. Los casos que reproducen defectos siguen incluidos.
-Los dos smoke mantienen sus objetivos trazables aunque compartan recorrido:
-registro válido con preferencias por defecto y ausencia de sesión automática.
+El smoke cubre en un solo recorrido los objetivos de TC-SIGNUP-01 y
+TC-SIGNUP-12.
 
 Para ejecutar solo smoke, utiliza:
 

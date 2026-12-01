@@ -96,9 +96,3 @@ Feature: Validaciones del registro de una cuenta
     Then el registro es rechazado con un mensaje visible en el formulario
     And el error de registro explica el motivo "Email duplicado"
     And conserva los datos válidos y vacía ambas contraseñas del registro
-
-  @smoke @security @positive @session
-  Scenario: TC-SIGNUP-12 - Registro sin autenticación automática
-    When envía el intento de registro
-    Then el registro termina en catálogo con sesión anónima
-    And el registro permite login por User ID con las credenciales nuevas

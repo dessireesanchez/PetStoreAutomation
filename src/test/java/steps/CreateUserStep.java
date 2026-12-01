@@ -67,11 +67,6 @@ public class CreateUserStep {
                 .isTrue();
     }
 
-    @When("ingresa el User ID {string} en el formulario de registro")
-    public void ingresaElUserIdEnElFormularioDeRegistro(String userId) {
-        registrationPage.enterUserId(userId);
-    }
-
     @Then("el campo User ID del registro contiene {string}")
     public void elCampoUserIdDelRegistroContiene(String userIdEsperado) {
         assertThat(registrationPage.getUserId())

@@ -46,10 +46,6 @@ public class RegistrationPage extends BasePage {
         return find(fieldLocator(field)).getDomAttribute("name");
     }
 
-    public void enterUserId(String userId) {
-        enterField("User ID", userId);
-    }
-
     public String getUserId() {
         return getFieldValue("User ID");
     }

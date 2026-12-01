@@ -7,16 +7,11 @@ Feature: Inicio de sesión de cuentas registradas
   Background:
     Given el visitante abre la pantalla de Sign In
 
-  @positive
-  Scenario Outline: TC-SIGNIN-01 - Login válido mediante <identificador>
+  @positive @TC-SIGNIN-01
+  Scenario: TC-SIGNIN-01 - Login válido mediante Email
     Given dispone de una cuenta nueva verificada por UI
-    When inicia sesión mediante "<identificador>" con la contraseña registrada
+    When inicia sesión mediante "Email" con la contraseña registrada
     Then accede a catálogo como el usuario de esa cuenta
-
-    Examples:
-      | identificador |
-      | User ID       |
-      | Email         |
 
   @negative
   Scenario Outline: TC-SIGNIN-02 - Contraseña incorrecta mediante <identificador>
@@ -61,7 +56,7 @@ Feature: Inicio de sesión de cuentas registradas
   Scenario: TC-REMEMBER-01 - El formulario ofrece Remember Me
     Then el formulario de login ofrece la opción Remember Me
 
-  @positive @session
+  @positive @session @TC-SIGNIN-01
   Scenario: TC-SESSION-01 - Cerrar una sesión iniciada
     Given dispone de una cuenta nueva verificada por UI
     When inicia sesión mediante "User ID" con la contraseña registrada

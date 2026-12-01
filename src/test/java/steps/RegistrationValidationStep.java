@@ -149,9 +149,4 @@ public class RegistrationValidationStep {
         flow.login(candidate.value("User ID"), candidate.value("New password"));
         flow.assertAuthenticated(candidate);
     }
-
-    @Then("el registro termina en catálogo con sesión anónima")
-    public void assertAnonymousAfterRegistration() {
-        flow.assertAnonymousCatalog();
-    }
 }
